@@ -3,7 +3,7 @@ import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 
 export function MainLayout() {
-    return(
+  return (
     <div className="bg-gray-100 min-h-screen flex">
       <div className="flex flex-row flex-1">
         <Sidebar />
@@ -17,4 +17,3 @@ export function MainLayout() {
     </div>
   )
 }
-    

@@ -1,12 +1,11 @@
-import { FaShoppingCart, FaUserFriends, FaPlus, FaExclamationTriangle, FaLock, FaBan, FaTooth } from "react-icons/fa";
+import { FaUserMd, FaUserFriends, FaPlus, FaExclamationTriangle, FaLock, FaBan, FaTooth } from "react-icons/fa";
 import { MdSpaceDashboard } from "react-icons/md";
 import { NavLink } from "react-router-dom";
 
 const menuClass = ({ isActive }) =>
-  `flex cursor-pointer items-center rounded-xl p-4 space-x-2 ${
-    isActive
-      ? "text-[#2BB5A0] bg-[#E8F8F6] font-extrabold"
-      : "text-gray-500 hover:text-[#2BB5A0] hover:bg-[#E8F8F6] hover:font-extrabold"
+  `flex cursor-pointer items-center rounded-xl p-4 space-x-2 ${isActive
+    ? "text-[#2BB5A0] bg-[#E8F8F6] font-extrabold"
+    : "text-gray-500 hover:text-[#2BB5A0] hover:bg-[#E8F8F6] hover:font-extrabold"
   }`;
 
 export default function Sidebar() {
@@ -18,7 +17,7 @@ export default function Sidebar() {
         <FaTooth className="text-[32px] text-[#2BB5A0] -scale-x-100" />
         <div>
           <span className="block text-[22px] font-[800] text-gray-900 leading-none tracking-tight font-poppins">
-            Dentiva
+            nopall
           </span>
           <span className="block text-[9px] font-semibold text-gray-400 mt-0.5 tracking-widest uppercase font-barlow">
             DENTAL CLINIC SYSTEM
@@ -36,15 +35,15 @@ export default function Sidebar() {
             </NavLink>
           </li>
           <li>
-            <NavLink id="menu-2" to="/orders" className={menuClass}>
-              <FaShoppingCart className="text-base shrink-0" />
-              <span>Orders</span>
+            <NavLink id="menu-2" to="/doctors" className={menuClass}>
+              <FaUserMd className="text-base shrink-0" />
+              <span>Doctors</span>
             </NavLink>
           </li>
           <li>
-            <NavLink id="menu-3" to="/customers" className={menuClass}>
+            <NavLink id="menu-3" to="/pasien" className={menuClass}>
               <FaUserFriends className="text-base shrink-0" />
-              <span>Customers</span>
+              <span>Pasien</span>
             </NavLink>
           </li>
 

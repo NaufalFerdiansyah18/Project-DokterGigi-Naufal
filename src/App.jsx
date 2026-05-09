@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { ClinicProvider } from "./assets/pertemuan-5/context/ClinicContext";
 // import Dashboard from "./assets/pertemuan-5/pages/main/Dashboard";
 // // import Orders from "./assets/pertemuan-5/pages/main/Orders";
 // import Customer from "./assets/pertemuan-5/pages/main/Customer";
@@ -16,12 +17,13 @@ import React, { Suspense } from "react";
 
 
 const Dashboard = React.lazy(() => import("./assets/pertemuan-5/pages/main/Dashboard"))
-const Orders = React.lazy(() => import("./assets/pertemuan-5/pages/main/Orders"))
-const Customer = React.lazy(() => import("./assets/pertemuan-5/pages/main/Customer"))
+const Doctors = React.lazy(() => import("./assets/pertemuan-5/pages/main/Doctors"))
+const Pasien = React.lazy(() => import("./assets/pertemuan-5/pages/main/Pasien"))
 const NotFound = React.lazy(() => import("./assets/pertemuan-5/pages/main/NotFound"))
 const Error400 = React.lazy(() => import("./assets/pertemuan-5/pages/main/Error400"))
 const Error401 = React.lazy(() => import("./assets/pertemuan-5/pages/main/Error401"))
 const Error403 = React.lazy(() => import("./assets/pertemuan-5/pages/main/Error403"))
+const PatientDetail = React.lazy(() => import("./assets/pertemuan-5/pages/main/PatientDetail"))
 
 
 const Register = React.lazy(() => import("./assets/pertemuan-5/pages/auth/Register"))
@@ -38,25 +40,27 @@ const Loading = React.lazy(() => import("./assets/pertemuan-5/components/Loading
 
 function App() {
   return (
-    <Suspense fallback={<Loading />}>
-    <Routes>
-      <Route element={<MainLayout/>} >
+    <ClinicProvider>
+      <Suspense fallback={<Loading />}>
+        <Routes>
+          <Route element={<MainLayout />} >
             <Route path="/" element={<Dashboard />} />
-      <Route path="/orders" element={<Orders />} />
-      <Route path="/customers" element={<Customer />} />
-      <Route path="/error-400" element={<Error400 />} />
-      <Route path="/error-401" element={<Error401 />} />
-      <Route path="/error-403" element={<Error403 />} />
-      <Route path="*" element={<NotFound />} />
-      </Route>
-       <Route element={<AuthLayout/>}>
+            <Route path="/doctors" element={<Doctors />} />
+            <Route path="/pasien" element={<Pasien />} />
+            <Route path="/pasien/:id" element={<PatientDetail />} />
+            <Route path="/error-400" element={<Error400 />} />
+            <Route path="/error-401" element={<Error401 />} />
+            <Route path="/error-403" element={<Error403 />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+          <Route element={<AuthLayout />}>
             <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register/>} />
-            <Route path="/forgot" element={<Forgot/>} />
-        </Route>
-    </Routes>
-    </Suspense>
-
+            <Route path="/register" element={<Register />} />
+            <Route path="/forgot" element={<Forgot />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </ClinicProvider>
   );
 }
 
