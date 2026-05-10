@@ -9,6 +9,11 @@ const INITIAL_DOCTORS = [
     email: "amanda@dentiva.com",
     jadwal: "Senin - Jumat",
     status: "Active",
+    keahlian: ["Pemasangan Behel", "Retainer & Aligner", "Koreksi Gigitan", "Konsultasi Ortodonti"],
+    pendidikan: [
+      { tahun: "2019", institusi: "Universitas Indonesia", gelar: "Spesialis Ortodonti" },
+      { tahun: "2015", institusi: "Universitas Padjadjaran", gelar: "Sarjana Kedokteran Gigi" },
+    ],
   },
   {
     id: "DR-002",
@@ -18,6 +23,11 @@ const INITIAL_DOCTORS = [
     email: "reza@dentiva.com",
     jadwal: "Selasa - Sabtu",
     status: "Active",
+    keahlian: ["Tambal Gigi", "Cabut Gigi", "Scaling & Pembersihan", "Pemeriksaan Rutin"],
+    pendidikan: [
+      { tahun: "2017", institusi: "Universitas Gadjah Mada", gelar: "Sarjana Kedokteran Gigi" },
+      { tahun: "2018", institusi: "PDGI Jakarta", gelar: "Sertifikasi Dokter Gigi Umum" },
+    ],
   },
   {
     id: "DR-003",
@@ -27,8 +37,14 @@ const INITIAL_DOCTORS = [
     email: "sinta@dentiva.com",
     jadwal: "Senin, Rabu, Jumat",
     status: "Inactive",
+    keahlian: ["Veneer Gigi", "Whitening & Bleaching", "Smile Design", "Crown & Bridge"],
+    pendidikan: [
+      { tahun: "2020", institusi: "Universitas Airlangga", gelar: "Spesialis Kedokteran Gigi Estetik" },
+      { tahun: "2016", institusi: "Universitas Brawijaya", gelar: "Sarjana Kedokteran Gigi" },
+    ],
   }
 ];
+
 
 const INITIAL_PATIENTS = [
   {

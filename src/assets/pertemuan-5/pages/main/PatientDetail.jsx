@@ -104,9 +104,8 @@ export default function PatientDetail() {
               <p className="text-sm text-gray-400 font-mono mt-1">{patient.id}</p>
 
               <span
-                className={`mt-3 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide ${
-                  BADGE_COLORS[patient.status] || "bg-gray-100 text-gray-700"
-                }`}
+                className={`mt-3 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide ${BADGE_COLORS[patient.status] || "bg-gray-100 text-gray-700"
+                  }`}
               >
                 {patient.status}
               </span>
@@ -122,7 +121,6 @@ export default function PatientDetail() {
           </div>
         </div>
 
-        {/* ─── Right Cards ─── */}
         <div className="lg:col-span-2 flex flex-col gap-6">
           {/* Keluhan & Treatment */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -199,15 +197,15 @@ export default function PatientDetail() {
                 value={patient.status}
                 color={
                   patient.status === "Active" ? "#DCFCE7" :
-                  patient.status === "Waiting" ? "#FEF9C3" :
-                  patient.status === "Completed" ? "#E0F2FE" :
-                  "#FEE2E2"
+                    patient.status === "Waiting" ? "#FEF9C3" :
+                      patient.status === "Completed" ? "#E0F2FE" :
+                        "#FEE2E2"
                 }
                 textColor={
                   patient.status === "Active" ? "#16A34A" :
-                  patient.status === "Waiting" ? "#CA8A04" :
-                  patient.status === "Completed" ? "#0284C7" :
-                  "#DC2626"
+                    patient.status === "Waiting" ? "#CA8A04" :
+                      patient.status === "Completed" ? "#0284C7" :
+                        "#DC2626"
                 }
               />
             </div>

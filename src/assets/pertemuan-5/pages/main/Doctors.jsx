@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { FaPlus, FaSearch, FaEye, FaEdit, FaTimes, FaUserMd, FaStethoscope, FaCalendarCheck, FaTrashAlt } from "react-icons/fa";
 import PageHeader from "../../components/PageHeader";
 import { BADGE_COLORS } from "../../data/ordersData";
@@ -169,7 +170,12 @@ export default function Doctors() {
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <p className="font-semibold text-gray-800">{d.nama}</p>
+                        <Link
+                          to={`/doctors/${d.id}`}
+                          className="font-semibold text-gray-800 hover:text-[#1A7C6E] transition-colors duration-150 underline-offset-2 hover:underline block"
+                        >
+                          {d.nama}
+                        </Link>
                         <p className="text-xs text-gray-400">{d.noHp}</p>
                       </td>
                       <td className="px-6 py-4 text-gray-600">{d.spesialis}</td>

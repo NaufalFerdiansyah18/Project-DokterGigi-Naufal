@@ -24,6 +24,7 @@ const Error400 = React.lazy(() => import("./assets/pertemuan-5/pages/main/Error4
 const Error401 = React.lazy(() => import("./assets/pertemuan-5/pages/main/Error401"))
 const Error403 = React.lazy(() => import("./assets/pertemuan-5/pages/main/Error403"))
 const PatientDetail = React.lazy(() => import("./assets/pertemuan-5/pages/main/PatientDetail"))
+const DoctorDetail = React.lazy(() => import("./assets/pertemuan-5/pages/main/DoctorDetail"))
 
 
 const Register = React.lazy(() => import("./assets/pertemuan-5/pages/auth/Register"))
@@ -46,6 +47,7 @@ function App() {
           <Route element={<MainLayout />} >
             <Route path="/" element={<Dashboard />} />
             <Route path="/doctors" element={<Doctors />} />
+            <Route path="/doctors/:id" element={<DoctorDetail />} />
             <Route path="/pasien" element={<Pasien />} />
             <Route path="/pasien/:id" element={<PatientDetail />} />
             <Route path="/error-400" element={<Error400 />} />

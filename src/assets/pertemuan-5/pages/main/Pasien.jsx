@@ -11,7 +11,7 @@ export default function Pasien() {
   const { patients: data, setPatients: setData, doctors } = useClinic();
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState("Semua");
-  
+
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [isEdit, setIsEdit] = useState(false);
@@ -131,16 +131,16 @@ export default function Pasien() {
           {/* Search */}
           <div className="relative w-full md:w-64">
             <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-            <input 
-              type="text" 
-              placeholder="Search pasien..." 
+            <input
+              type="text"
+              placeholder="Search pasien..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#1A7C6E] focus:ring-1 focus:ring-[#1A7C6E] transition"
             />
           </div>
           {/* Filter */}
-          <select 
+          <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
             className="w-full md:w-40 px-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#1A7C6E] transition"
@@ -231,7 +231,7 @@ export default function Pasien() {
                 <FaTimes />
               </button>
             </div>
-            
+
             <form onSubmit={handleSave} className="p-6 space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
@@ -285,7 +285,7 @@ export default function Pasien() {
                   </select>
                 </div>
               </div>
-              
+
               <div className="flex justify-end space-x-3 pt-4 border-t border-gray-100 mt-6">
                 <button type="button" onClick={closeForm}
                   className="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-sm font-medium transition">
@@ -311,7 +311,7 @@ export default function Pasien() {
                 <FaTimes />
               </button>
             </div>
-            
+
             <div className="p-6 space-y-4">
               <div className="flex flex-col items-center justify-center mb-4">
                 <div className="w-20 h-20 rounded-full bg-[#E8F8F6] text-[#1A7C6E] flex items-center justify-center font-bold text-3xl mb-3">
@@ -322,7 +322,7 @@ export default function Pasien() {
                   {selectedPasien.status}
                 </span>
               </div>
-              
+
               <div className="space-y-3">
                 <div className="flex justify-between border-b border-gray-50 pb-2">
                   <span className="text-gray-500 text-sm">Dokter</span>
